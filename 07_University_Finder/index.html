@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>University Finder</title>
+<style>body{font-family:Arial;max-width:850px;margin:35px auto;padding:0 15px}input,button{padding:10px}li{margin:12px 0}</style></head>
+<body><h1>University Finder</h1><form id="form"><input id="country" placeholder="Country e.g. India" required><button>Search</button></form><p id="msg"></p><ul id="results"></ul>
+<script>
+document.getElementById("form").onsubmit=async e=>{e.preventDefault();const country=document.getElementById("country").value.trim(),list=document.getElementById("results"),msg=document.getElementById("msg");list.innerHTML="";msg.textContent="Loading...";
+try{const r=await fetch("https://universities.hipolabs.com/search?country="+encodeURIComponent(country));if(!r.ok)throw Error();const data=await r.json();msg.textContent=data.length+" universities found.";
+data.forEach(u=>{const li=document.createElement("li"),a=document.createElement("a");a.href=u.web_pages[0]||"#";a.textContent=u.name;a.target="_blank";li.append(a,document.createTextNode(" — "+(u["state-province"]||"State not provided")));list.append(li);});}
+catch{msg.textContent="Unable to fetch data. Please try again.";}}
+</script></body></html>

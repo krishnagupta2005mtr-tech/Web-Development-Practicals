@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Products</title><style>body{font-family:Arial;max-width:700px;margin:30px auto}article{padding:12px;margin:8px;background:#eef;border-radius:6px}input{padding:8px;margin:4px}</style></head><body><h1>Product Store</h1><form id="form"><input name="name" placeholder="Name" required><input name="price" type="number" placeholder="Price" required><input name="rating" type="number" step=".1" min="0" max="5" placeholder="Rating" required><button>Add product</button></form><section id="items"></section>
+<script>
+const items=document.getElementById("items");
+async function load(){const r=await fetch("/api/products"),data=await r.json();items.innerHTML="";data.forEach(p=>{const a=document.createElement("article");a.textContent=`${p.name} | ₹${p.price} | Rating: ${p.rating}/5`;items.append(a);});}
+document.getElementById("form").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);await fetch("/api/products",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(f))});e.target.reset();load();};load();
+</script></body></html>

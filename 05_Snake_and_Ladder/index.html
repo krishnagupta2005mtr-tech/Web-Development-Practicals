@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Snake and Ladder</title>
+<style>
+body{font-family:Arial;text-align:center}.grid{display:grid;grid-template-columns:repeat(10, min(8vw,48px));justify-content:center}
+.cell{height:min(8vw,48px);border:1px solid #777;display:grid;place-items:center;font-size:12px;background:#f7f0d5}
+.player{background:#8de0a1!important;font-weight:bold}
+</style></head><body><h2>Snake and Ladder</h2><p id="status">Player position: 0</p><button id="roll">Roll Dice</button> <span id="dice">🎲</span><div class="grid" id="grid"></div>
+<script>
+const grid=document.getElementById("grid"),status=document.getElementById("status");
+const jumps={4:14,9:31,17:7,20:38,28:84,40:59,51:67,54:34,62:19,63:81,64:60,71:91,87:24,93:73,95:75,99:78};
+let position=0;
+for(let n=100;n>=1;n--){const c=document.createElement("div");c.className="cell";c.id="c"+n;c.textContent=n+(jumps[n]?(jumps[n]>n?" ↑":" ↓"):"");grid.append(c)}
+function draw(){document.querySelectorAll(".cell").forEach(c=>c.classList.remove("player"));if(position)document.getElementById("c"+position).classList.add("player");status.textContent="Player position: "+position;}
+document.getElementById("roll").onclick=()=>{if(position===100)return;let d=1+Math.floor(Math.random()*6);document.getElementById("dice").textContent="🎲 "+d;position=Math.min(100,position+d);if(jumps[position])position=jumps[position];draw();if(position===100)status.textContent="You won!";}
+draw();
+</script></body></html>

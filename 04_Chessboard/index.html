@@ -1,0 +1,15 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Chessboard</title></head>
+<body style="font-family:Arial;text-align:center"><h2>Chessboard created with JavaScript</h2><div id="board" style="width: min(80vw,480px);height:min(80vw,480px);margin:auto;display:grid;grid-template-columns:repeat(8,1fr);border:4px solid #333"></div>
+<script>
+const board=document.getElementById("board"),pieces=[
+"♜","♞","♝","♛","♚","♝","♞","♜",
+"♟","♟","♟","♟","♟","♟","♟","♟",
+...Array(32).fill(""),"♙","♙","♙","♙","♙","♙","♙","♙",
+"♖","♘","♗","♕","♔","♗","♘","♖"];
+pieces.forEach((piece,index)=>{
+ const cell=document.createElement("div"),row=Math.floor(index/8),col=index%8;
+ cell.style.background=(row+col)%2===0?"#f0d9b5":"#b58863";
+ cell.style.display="grid";cell.style.placeItems="center";cell.style.fontSize="clamp(20px,5vw,42px)";
+ cell.textContent=piece;board.appendChild(cell);
+});
+</script></body></html>

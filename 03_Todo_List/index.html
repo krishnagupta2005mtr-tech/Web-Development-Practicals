@@ -1,0 +1,22 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>To-Do List</title>
+<style>
+body{font-family:Arial;max-width:650px;margin:40px auto;padding:0 15px;background:#f6f7fb}
+form{display:flex;gap:8px}input{flex:1;padding:10px}button{padding:8px 10px;cursor:pointer}
+li{display:flex;align-items:center;gap:8px;background:white;margin:10px 0;padding:10px;border-radius:7px}
+.task{flex:1}.done{text-decoration:line-through;color:gray}
+</style></head><body><h1>My To-Do List</h1>
+<form id="form"><input id="taskInput" placeholder="Enter a task" required><button>Add</button></form><ul id="tasks"></ul>
+<script>
+const form=document.getElementById("form"),input=document.getElementById("taskInput"),list=document.getElementById("tasks");
+form.addEventListener("submit",e=>{e.preventDefault();if(input.value.trim())addTask(input.value.trim());input.value="";});
+function addTask(value){
+ const li=document.createElement("li"),check=document.createElement("input");check.type="checkbox";
+ const label=document.createElement("span");label.className="task";label.textContent=value;
+ check.onchange=()=>label.classList.toggle("done",check.checked);
+ const up=button("↑",()=>{if(li.previousElementSibling)list.insertBefore(li,li.previousElementSibling)});
+ const down=button("↓",()=>{if(li.nextElementSibling)list.insertBefore(li.nextElementSibling,li)});
+ const del=button("Delete",()=>li.remove());
+ li.append(check,label,up,down,del);list.appendChild(li);
+}
+function button(text,fn){const b=document.createElement("button");b.textContent=text;b.type="button";b.onclick=fn;return b;}
+</script></body></html>

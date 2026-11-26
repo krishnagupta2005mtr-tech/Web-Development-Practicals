@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Random Jokes</title>
+<style>body{font-family:Arial;text-align:center;margin:80px auto;max-width:600px;background:#f4f7ff}main{background:white;padding:30px;border-radius:12px}button{padding:10px 18px}</style></head>
+<body><main><h1>Random Joke Generator</h1><p id="joke">Click the button to get a joke.</p><button id="get">Get a Joke</button></main>
+<script>
+document.getElementById("get").onclick=async()=>{const p=document.getElementById("joke");p.textContent="Loading...";
+try{const r=await fetch("https://official-joke-api.appspot.com/random_joke");if(!r.ok)throw Error("API error");const j=await r.json();p.textContent=j.setup+" — "+j.punchline;}
+catch(e){p.textContent="Could not load a joke. Check your internet connection and try again.";}}
+</script></body></html>
